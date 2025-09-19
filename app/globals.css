@@ -1,0 +1,820 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Soft rainbow color palette for light mode */
+  --background: #fefefe; /* Very soft white */
+  --foreground: #2d3748; /* Soft dark gray for text */
+  --card: #f7fafc; /* Very light blue-gray for cards */
+  --card-foreground: #4a5568; /* Medium gray for card text */
+  --popover: #ffffff; /* White popovers */
+  --popover-foreground: #2d3748; /* Dark text on popovers */
+  --primary: #ff9a9e; /* Soft coral pink primary */
+  --primary-foreground: #ffffff; /* White text on coral */
+  --secondary: #fad0c4; /* Light peach secondary */
+  --secondary-foreground: #4a5568; /* Dark text on light peach */
+  --muted: #f0f4f8; /* Very light blue-gray muted */
+  --muted-foreground: #718096; /* Medium gray for muted text */
+  --accent: #a8e6cf; /* Soft mint green accent */
+  --accent-foreground: #2d3748; /* Dark text on mint green */
+  --destructive: #feb2b2; /* Soft red for destructive actions */
+  --destructive-foreground: #2d3748; /* Dark text on soft red */
+  --border: #e2e8f0; /* Light gray borders */
+  --input: #f7fafc; /* Light blue-gray input backgrounds */
+  --ring: rgba(255, 154, 158, 0.3); /* Soft coral focus rings */
+  --chart-1: #ff9a9e; /* Soft coral for charts */
+  --chart-2: #ffd93d; /* Soft yellow for charts */
+  --chart-3: #a8e6cf; /* Soft mint for charts */
+  --chart-4: #dda0dd; /* Soft lavender for charts */
+  --chart-5: #87ceeb; /* Soft sky blue for charts */
+  --radius: 0.75rem; /* Rounded corners */
+  --sidebar: #ffffff; /* White sidebar */
+  --sidebar-foreground: #4a5568; /* Gray sidebar text */
+  --sidebar-primary: #ff9a9e; /* Coral sidebar highlights */
+  --sidebar-primary-foreground: #ffffff; /* White sidebar highlight text */
+  --sidebar-accent: #f7fafc; /* Light blue-gray sidebar accents */
+  --sidebar-accent-foreground: #718096; /* Medium gray sidebar accent text */
+  --sidebar-border: #e2e8f0; /* Light gray sidebar borders */
+  --sidebar-ring: rgba(255, 154, 158, 0.3); /* Coral sidebar focus rings */
+}
+
+.dark {
+  /* Soft rainbow colors for dark mode */
+  --background: #1a202c; /* Soft dark blue-gray */
+  --foreground: #f7fafc; /* Light text */
+  --card: #2d3748; /* Dark blue-gray cards */
+  --card-foreground: #e2e8f0; /* Light card text */
+  --popover: #2d3748; /* Dark blue-gray popovers */
+  --popover-foreground: #f7fafc; /* Light popover text */
+  --primary: #ff9a9e; /* Soft coral for dark mode */
+  --primary-foreground: #1a202c; /* Dark text on coral */
+  --secondary: #4a5568; /* Medium gray secondary */
+  --secondary-foreground: #cbd5e1; /* Light secondary text */
+  --muted: #4a5568; /* Medium gray muted */
+  --muted-foreground: #a0aec0; /* Light muted text */
+  --accent: #a8e6cf; /* Soft mint accent */
+  --accent-foreground: #1a202c; /* Dark text on mint */
+  --destructive: #feb2b2; /* Soft red for dark mode */
+  --destructive-foreground: #1a202c; /* Dark text on soft red */
+  --border: #4a5568; /* Medium gray borders */
+  --input: #2d3748; /* Dark blue-gray inputs */
+  --ring: rgba(255, 154, 158, 0.3); /* Coral focus rings */
+  --chart-1: #ff9a9e; /* Soft coral for charts */
+  --chart-2: #ffd93d; /* Soft yellow for charts */
+  --chart-3: #a8e6cf; /* Soft mint for charts */
+  --chart-4: #dda0dd; /* Soft lavender for charts */
+  --chart-5: #87ceeb; /* Soft sky blue for charts */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --sidebar: #2d3748; /* Dark blue-gray sidebar */
+  --sidebar-foreground: #e2e8f0; /* Light sidebar text */
+  --sidebar-primary: #ff9a9e; /* Coral sidebar highlights */
+  --sidebar-primary-foreground: #1a202c; /* Dark sidebar highlight text */
+  --sidebar-accent: #4a5568; /* Medium gray sidebar accents */
+  --sidebar-accent-foreground: #cbd5e1; /* Light sidebar accent text */
+  --sidebar-border: #4a5568; /* Medium gray sidebar borders */
+  --sidebar-ring: rgba(255, 154, 158, 0.3); /* Coral sidebar focus rings */
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Updated keyframe animations with soft rainbow colors */
+@keyframes morphingGradient {
+  0%,
+  100% {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #a8e6cf 100%);
+    background-size: 200% 200%;
+    background-position: 0% 0%;
+  }
+  25% {
+    background-position: 100% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  75% {
+    background-position: 0% 100%;
+  }
+}
+
+@keyframes floatingElements {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+  66% {
+    transform: translateY(5px) rotate(-1deg);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(255, 154, 158, 0.3), 0 0 40px rgba(250, 208, 196, 0.2), 0 0 60px rgba(168, 230, 207, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 154, 158, 0.5), 0 0 60px rgba(250, 208, 196, 0.3), 0 0 90px rgba(168, 230, 207, 0.2);
+  }
+}
+
+@keyframes slideInScale {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rippleEffect {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes textReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes cardHover {
+  0% {
+    transform: translateY(0) rotateX(0);
+  }
+  100% {
+    transform: translateY(-12px) rotateX(5deg);
+  }
+}
+
+/* Playful marketing-inspired animations */
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-10deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05) rotate(5deg);
+  }
+  70% {
+    transform: scale(0.9) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  7% {
+    transform: rotateZ(0);
+  }
+  15% {
+    transform: rotateZ(-15deg);
+  }
+  20% {
+    transform: rotateZ(10deg);
+  }
+  25% {
+    transform: rotateZ(-10deg);
+  }
+  30% {
+    transform: rotateZ(6deg);
+  }
+  35% {
+    transform: rotateZ(-4deg);
+  }
+  40%,
+  100% {
+    transform: rotateZ(0);
+  }
+}
+
+@keyframes creativePulse {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: hue-rotate(0deg);
+  }
+  25% {
+    transform: scale(1.1) rotate(2deg);
+    filter: hue-rotate(90deg);
+  }
+  50% {
+    transform: scale(1.05) rotate(-1deg);
+    filter: hue-rotate(180deg);
+  }
+  75% {
+    transform: scale(1.08) rotate(1deg);
+    filter: hue-rotate(270deg);
+  }
+}
+
+@keyframes marketingBounce {
+  0%,
+  20%,
+  53%,
+  80%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  40%,
+  43% {
+    transform: translate3d(0, -15px, 0) rotate(5deg);
+  }
+  70% {
+    transform: translate3d(0, -8px, 0) rotate(-2deg);
+  }
+  90% {
+    transform: translate3d(0, -2px, 0) rotate(1deg);
+  }
+}
+
+@keyframes colorShift {
+  0% {
+    color: #ff9a9e;
+  }
+  20% {
+    color: #ffd93d;
+  }
+  40% {
+    color: #a8e6cf;
+  }
+  60% {
+    color: #87ceeb;
+  }
+  80% {
+    color: #dda0dd;
+  }
+  100% {
+    color: #ff9a9e;
+  }
+}
+
+@keyframes playfulFloat {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-10px) translateX(-5px) rotate(-1deg);
+  }
+  75% {
+    transform: translateY(-15px) translateX(8px) rotate(1deg);
+  }
+}
+
+@keyframes creativeSpin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(90deg) scale(1.1);
+  }
+  50% {
+    transform: rotate(180deg) scale(0.9);
+  }
+  75% {
+    transform: rotate(270deg) scale(1.05);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+/* Added new advanced playful marketing animations */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes bounce-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-slow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes number-count {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-left {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scale-102 {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.02);
+  }
+}
+
+/* Enhanced shimmer effect for text */
+@keyframes text-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Premium animation classes */
+.animate-morphing-gradient {
+  animation: morphingGradient 8s ease-in-out infinite;
+}
+
+.animate-floating {
+  animation: floatingElements 6s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+.animate-slide-in-scale {
+  animation: slideInScale 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-text-reveal {
+  animation: textReveal 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-card-hover {
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-card-hover:hover {
+  animation: cardHover 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Playful marketing animation classes */
+.animate-bounce-in {
+  animation: bounceIn 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.animate-wiggle {
+  animation: wiggle 2s ease-in-out infinite;
+}
+
+.animate-creative-pulse {
+  animation: creativePulse 4s ease-in-out infinite;
+}
+
+.animate-marketing-bounce {
+  animation: marketingBounce 2s infinite;
+}
+
+.animate-color-shift {
+  animation: colorShift 3s ease-in-out infinite;
+}
+
+.animate-playful-float {
+  animation: playfulFloat 6s ease-in-out infinite;
+}
+
+.animate-creative-spin {
+  animation: creativeSpin 8s linear infinite;
+}
+
+/* Added new animation utility classes */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 3s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s ease-in-out infinite;
+}
+
+.animate-number-count {
+  animation: number-count 1s ease-out;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.8s ease-out;
+}
+
+.hover\:scale-102:hover {
+  animation: scale-102 0.3s ease-out forwards;
+}
+
+.hover\:scale-105:hover {
+  transform: scale(1.05);
+}
+
+.hover\:scale-110:hover {
+  transform: scale(1.1);
+}
+
+/* Added missing animation classes that were referenced in components */
+.animate-text-shimmer {
+  background: linear-gradient(90deg, var(--foreground) 0%, var(--primary) 50%, var(--foreground) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: text-shimmer 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 154, 158, 0.1) 0%,
+    rgba(250, 208, 196, 0.3) 50%,
+    rgba(255, 154, 158, 0.1) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-glow-pulse:hover {
+  animation: glowPulse 1s ease-in-out;
+}
+
+/* Updated gradient effects with soft rainbow colors */
+.gradient-emerald {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+}
+
+.gradient-emerald-light {
+  background: linear-gradient(135deg, #ffeaa7 0%, #a8e6cf 100%);
+}
+
+.gradient-text-emerald {
+  background: linear-gradient(135deg, #ff9a9e, #ffd93d, #a8e6cf, #87ceeb, #dda0dd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Updated playful gradient backgrounds with soft rainbow */
+.gradient-creative {
+  background: linear-gradient(45deg, #ff9a9e, #ffd93d, #a8e6cf, #87ceeb, #dda0dd, #fad0c4);
+  background-size: 300% 300%;
+  animation: gradientShift 5s ease infinite;
+}
+
+.gradient-marketing {
+  background: linear-gradient(135deg, #ff9a9e 0%, #dda0dd 100%);
+  background-size: 200% 200%;
+  animation: gradientMove 4s ease infinite;
+}
+
+/* Updated marketing card gradient with soft colors */
+.gradient-marketing-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 154, 158, 0.05) 0%,
+    rgba(250, 208, 196, 0.08) 50%,
+    rgba(168, 230, 207, 0.05) 100%
+  );
+  border: 1px solid rgba(255, 154, 158, 0.1);
+}
+
+/* Updated creative text effects with soft rainbow */
+.text-creative {
+  background: linear-gradient(45deg, #ff9a9e, #ffd93d, #a8e6cf, #87ceeb, #dda0dd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 300% 300%;
+  animation: gradientShift 3s ease infinite;
+}
+
+.text-marketing-glow {
+  text-shadow: 0 0 10px rgba(255, 154, 158, 0.5), 0 0 20px rgba(250, 208, 196, 0.3), 0 0 30px rgba(168, 230, 207, 0.2);
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Updated glow effects with soft rainbow colors */
+.glow-emerald {
+  box-shadow: 0 0 20px rgba(255, 154, 158, 0.2), 0 0 40px rgba(250, 208, 196, 0.1);
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(255, 154, 158, 0.3);
+}
+
+/* Updated playful button effects with soft colors */
+.btn-creative {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(45deg, #ff9a9e, #a8e6cf);
+  transition: all 0.3s ease;
+}
+
+.btn-creative::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.btn-creative:hover::before {
+  left: 100%;
+}
+
+.btn-creative:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Marketing freedom elements */
+.freedom-element {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.freedom-element-1 {
+  top: 10%;
+  left: 5%;
+  animation: playfulFloat 8s ease-in-out infinite;
+}
+
+.freedom-element-2 {
+  top: 20%;
+  right: 10%;
+  animation: playfulFloat 6s ease-in-out infinite reverse;
+}
+
+.freedom-element-3 {
+  bottom: 15%;
+  left: 15%;
+  animation: creativeSpin 12s linear infinite;
+}
+
+.freedom-element-4 {
+  bottom: 25%;
+  right: 5%;
+  animation: marketingBounce 4s ease-in-out infinite;
+}
+
+/* Updated hover effects with soft rainbow colors */
+.hover-lift-premium:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 25px 50px rgba(255, 154, 158, 0.15), 0 12px 24px rgba(250, 208, 196, 0.1);
+}
+
+.hover-glow-emerald:hover {
+  box-shadow: 0 0 30px rgba(255, 154, 158, 0.4), 0 0 60px rgba(250, 208, 196, 0.2), 0 0 90px rgba(168, 230, 207, 0.1);
+}
+
+.hover-creative:hover {
+  animation: creativePulse 0.6s ease-in-out;
+  transform: scale(1.05) rotate(2deg);
+}
+
+.hover-wiggle:hover {
+  animation: wiggle 1s ease-in-out;
+}
+
+.hover-marketing-bounce:hover {
+  animation: marketingBounce 1s ease-in-out;
+}
+
+/* Enhanced smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Updated scrollbar with soft rainbow theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #ff8a95, #f7c4b4);
+}
+
+/* Professional micro-interactions */
+.micro-bounce {
+  transition: transform 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.micro-bounce:hover {
+  transform: scale(1.05);
+}
+
+.micro-bounce:active {
+  transform: scale(0.95);
+}
+
+/* Added new micro-interactions for better UX */
+.transition-all-300 {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-transform-300 {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-colors-300 {
+  transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Staggered animation delays */
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+.stagger-2 {
+  animation-delay: 0.2s;
+}
+.stagger-3 {
+  animation-delay: 0.3s;
+}
+.stagger-4 {
+  animation-delay: 0.4s;
+}
+.stagger-5 {
+  animation-delay: 0.5s;
+}
+.stagger-6 {
+  animation-delay: 0.6s;
+}
+
+/* Updated loading states with soft colors */
+.loading-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 154, 158, 0.1) 0%,
+    rgba(250, 208, 196, 0.2) 50%,
+    rgba(255, 154, 158, 0.1) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 154, 158, 0.1) 0%,
+    rgba(250, 208, 196, 0.3) 50%,
+    rgba(255, 154, 158, 0.1) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
